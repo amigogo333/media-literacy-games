@@ -18,4 +18,4 @@
 
 ## 資料與隱私
 
-訊息、店家、品牌與統計數據皆為虛構教材。成績只存在玩家自己的瀏覽器，不會上傳。字型由 Google Fonts 載入。
+訊息、店家、品牌與統計數據皆為虛構教材。成績存在玩家自己的瀏覽器。四關都拿到星星後可以自願留名，名字和分數會送到排行榜（設定見 [thinking-games/leaderboard](https://github.com/amigogo333/thinking-games/tree/main/leaderboard)）。字型由 Google Fonts 載入。

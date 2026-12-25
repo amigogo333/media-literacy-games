@@ -72,6 +72,7 @@ footer{background:#1f1a4a;color:#fff;font-size:15px;padding:24px max(16px,calc(5
 <li><h3>什麼時候？</h3><p>舊照片、舊新聞常被當成今天的事。先看日期，再用圖片反搜。</p></li>
 <li><h3>別人怎麼說？</h3><p>重大消息不會只有一個地方報。換兩三個可靠來源對照。</p></li>
 <li><h3>我為什麼想轉？</h3><p>越生氣、越害怕，越要停一下。煽動情緒是讓人跳過查證的老方法。</p></li></ol></section>
+<section class="band" style="background:#0f1330"><h2 style="color:#ffcb3d;text-align:center">查證員排行榜</h2><div id="board"></div></section>
 <section class="band links"><h2>真的遇到可疑訊息時</h2><ul>
 <li><a href="https://tfc-taiwan.org.tw">台灣事實查核中心</a><span>查核報告會列出證據與查核過程</span></li>
 <li><a href="https://www.mygopen.com">MyGoPen</a><span>搜尋常見謠言與詐騙手法</span></li>
@@ -95,7 +96,8 @@ label{display:block;font-weight:700;margin-top:14px}input[type=range]{width:100%
 .end{text-align:center}.end>svg{width:150px;height:158px}.end .stars{justify-content:center;color:var(--ink);margin:14px 0}.end .stars svg{width:46px;height:46px}.end .acts{max-width:520px;margin-inline:auto}.end ul{text-align:left;max-width:640px;margin:20px auto 0;padding-left:1.3em}
 </style>
 <main id="play" class="band" hidden></main>
-<footer><span>遊戲中的訊息、店家、品牌與數據皆為虛構教材。成績只存在這個瀏覽器。</span><button id="reset">清除成績重玩</button></footer>
+<footer><span>遊戲中的訊息、店家、品牌與數據皆為虛構教材。成績存在這個瀏覽器，只有在你留名時，名字和分數才會送到排行榜。</span><button id="reset">清除成績重玩</button></footer>
+<script src="https://amigogo333.github.io/thinking-games/arcade.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),play=$('play');
@@ -144,7 +146,11 @@ const FACT=[['玉山主峰海拔約 3,952 公尺。',1,'可以用測量資料查
 
 let best={},S={v:'home'},tick;
 try{best=JSON.parse(localStorage.getItem('czbt-best'))||{}}catch(e){}
-const save=()=>{try{localStorage.setItem('czbt-best',JSON.stringify(best))}catch(e){}};
+let pts={};try{pts=JSON.parse(localStorage.getItem('czbt-pts'))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem('czbt-best',JSON.stringify(best));localStorage.setItem('czbt-pts',JSON.stringify(pts))}catch(e){}};
+// 排行榜每關 250 分，取最佳答對率；舊紀錄只有星星時，用該星等的最低分
+const cleared=()=>IDS.every(k=>best[k]),points=()=>IDS.reduce((a,k)=>a+Math.max(pts[k]||0,[0,25,150,225][best[k]||0]),0);
+const arcade=el=>el&&window.Arcade?.mount(el,{game:'media',title:'查證報攤 前十名',score:cleared()?points():undefined,hint:'四關都拿到星星，就能在這裡留名。'});
 const stars=n=>`<span class="stars" role="img" aria-label="${n} 顆星，滿分 3 顆">${[1,2,3].map(i=>`<svg class="${i<=n?'on':''}"><use href="#star"/></svg>`).join('')}</span>`;
 const sum=()=>IDS.reduce((a,k)=>a+(best[k]||0),0);
 const rank=n=>n>=11?'總編輯':n>=8?'資深查證員':n>=4?'查證員':n?'見習生':'新人';
@@ -164,7 +170,7 @@ const shell=(n,m,t,body)=>`<div class="top"><button data-go="home">回報攤</bu
 const next=l=>`<button class="go" data-next>${l?'看結果':'下一題'}</button>`;
 function draw(focus){
  clearInterval(tick);const h=S.v==='home';$('home').hidden=!h;play.hidden=h;
- if(h){home();if(focus)scrollTo(0,0);return}
+ if(h){home();arcade($('board'));if(focus)scrollTo(0,0);return}
  if(S.end)end();else({sort:dSort,spot:dSpot,chart:dChart,fact:dFact})[S.v]();
  if(focus){scrollTo(0,0);play.querySelector('h2').focus({preventScroll:true})}}
 function dSort(){const[f,t,a,w]=SORT[S.i],d=S.pick!==null;
@@ -179,12 +185,12 @@ function dFact(){
  const l=S.log.at(-1);
  play.innerHTML=shell(S.i,10,'這是事實，還是觀點？',`<div class="msg"><p>${FACT[S.i][0]}</p></div><div class="acts"><button data-a="1">事實，可以查證</button><button data-a="0">觀點，因人而異</button></div>${S.i?`<div class="fb ${l?'':'x'}" role="status"><p><b>上一題${l?'答對了':'答錯了'}</b>：${FACT[S.i-1][2]}</p></div>`:''}`);
  tick=setInterval(()=>{S.left--;$('clock').textContent=Math.max(0,S.left);if(S.left<=0){S.time=1;finish()}},1000)}
-function finish(){const r=Math.max(0,S.v==='spot'?S.p-S.miss*.5:S.p)/total();S.s=r>=.9?3:r>=.6?2:r>0?1:0;S.end=1;if(S.s>(best[S.v]||0)){best[S.v]=S.s;save()}home();draw(1)}
+function finish(){const r=Math.max(0,S.v==='spot'?S.p-S.miss*.5:S.p)/total();S.s=r>=.9?3:r>=.6?2:r>0?1:0;S.end=1;pts[S.v]=Math.max(pts[S.v]||0,Math.round(r*250));best[S.v]=Math.max(best[S.v]||0,S.s);save();home();draw(1)}
 function end(){const k=S.v,nx=IDS.find(x=>x!==k&&!best[x]),m=k==='fact'?FACT.filter((x,i)=>S.log[i]===0):[],
- a=sum();play.innerHTML=`<div class="awning"></div><div class="stage end"><svg aria-hidden="true"><use href="#bird"/></svg><h2 tabindex="-1">${S.time?'時間到！':''}${['再試一次吧','有起步了','眼力不錯','完美查證'][S.s]}</h2>${stars(S.s)}<p>${k==='spot'?`找到 ${S.p} / ${total()} 個疑點，點錯 ${S.miss} 次`:`答對 ${S.p} / ${total()} 題`}。目前稱號：<b>${rank(a)}</b></p><p style="margin-top:10px">${G[k].tip}</p>${m.length?`<ul>${m.map(x=>`<li><b>${x[0]}</b>${x[2]}</li>`).join('')}</ul>`:''}<div class="acts"><button class="go" data-go="${nx||'home'}">${nx?'下一關：'+G[nx].n:'回報攤'}</button><button data-go="${k}">再玩一次</button></div></div>`}
+ a=sum();play.innerHTML=`<div class="awning"></div><div class="stage end"><svg aria-hidden="true"><use href="#bird"/></svg><h2 tabindex="-1">${S.time?'時間到！':''}${['再試一次吧','有起步了','眼力不錯','完美查證'][S.s]}</h2>${stars(S.s)}<p>${k==='spot'?`找到 ${S.p} / ${total()} 個疑點，點錯 ${S.miss} 次`:`答對 ${S.p} / ${total()} 題`}。目前稱號：<b>${rank(a)}</b></p><p style="margin-top:10px">${G[k].tip}</p>${m.length?`<ul>${m.map(x=>`<li><b>${x[0]}</b>${x[2]}</li>`).join('')}</ul>`:''}<div class="acts"><button class="go" data-go="${nx||'home'}">${nx?'下一關：'+G[nx].n:'回報攤'}</button><button data-go="${k}">再玩一次</button></div>${cleared()?'<div id="endboard"></div>':''}</div>`;arcade($('endboard'))}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.go)return go(d.go);
- if(b.id==='reset'){best={};save();return go('home')}
+ if(b.id==='reset'){best={};pts={};save();return go('home')}
  if('on'in d){S.on=1;return draw(1)}
  if('show'in d){S.pick='show';draw()}
  else if(d.s){const i=+d.s;S.last=i;if(SPOT[S.set[S.i]][1][i][1]){S.hit.push(i);S.p++}else{S.miss++;S.log.push(i)}draw()}
