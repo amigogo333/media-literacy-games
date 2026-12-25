@@ -105,7 +105,7 @@ $('rack').innerHTML=['#ffcb3d','#fff','#d13523','#ff9d3b','#fff','#ffcb3d'].map(
 
 const G={
 sort:{n:'要不要轉？',d:'看八則訊息，決定可以相信，還是先查證。',c:'#2a5fc9',tip:'先看來源和能不能查證，再看內容像不像真的。',pic:'<path d="M50 40h110a12 12 0 0 1 12 12v42a12 12 0 0 1-12 12H84l-24 20v-20H50a12 12 0 0 1-12-12V52a12 12 0 0 1 12-12z" fill="#fff"/><path d="M58 62h92M58 80h60" stroke="#2a5fc9" stroke-width="8"/><path d="M182 70h22V56l34 28-34 28V98h-22z" fill="#ffcb3d"/>'},
-spot:{n:'抓出疑點',d:'三則貼文藏了破綻，把可疑的句子點出來。',c:'#c2331f',tip:'煽情字眼、匿名專家、催你快點，都是警訊。',pic:'<path d="M46 22h116v110H46z" fill="#fff"/><path d="M60 42h88M60 60h88M60 78h50M60 96h88M60 114h64" stroke="#1f1a4a" stroke-width="6"/><path d="m196 112 30 28" stroke="#8a3a12" stroke-width="14" stroke-linecap="round"/><circle cx="170" cy="84" r="36" fill="#cfe6ff" stroke="#1f1a4a" stroke-width="9"/><path d="M150 84h40" stroke="#c2331f" stroke-width="9"/>'},
+spot:{n:'抓出疑點',d:'每次隨機五則，把可疑的句子點出來。題庫共 12 則。',c:'#c2331f',tip:'煽情字眼、匿名專家、催你快點，都是警訊。',pic:'<path d="M46 22h116v110H46z" fill="#fff"/><path d="M60 42h88M60 60h88M60 78h50M60 96h88M60 114h64" stroke="#1f1a4a" stroke-width="6"/><path d="m196 112 30 28" stroke="#8a3a12" stroke-width="14" stroke-linecap="round"/><circle cx="170" cy="84" r="36" fill="#cfe6ff" stroke="#1f1a4a" stroke-width="9"/><path d="M150 84h40" stroke="#c2331f" stroke-width="9"/>'},
 chart:{n:'圖表魔術',d:'拉動圖表的座標，看數字怎麼被用來誤導。',c:'#6a3fb5',tip:'看圖先看座標起點、時間範圍和實際數字。',pic:'<path d="M50 24v102h170" fill="none" stroke="#fff" stroke-width="7"/><path d="M72 100h34v22H72z" fill="#ffcb3d"/><path d="M120 78h34v44h-34z" fill="#ff9d3b"/><path d="M168 34h34v88h-34z" fill="#fff"/>'},
 fact:{n:'事實或觀點',d:'60 秒內分類十句話，考驗你的反應。',c:'#a8451a',tip:'能不能查證，跟對不對是兩件事。',pic:'<path d="M30 40h92v66H30z" fill="#fff"/><path d="m54 74 14 14 30-32" fill="none" stroke="#a8451a" stroke-width="10"/><path d="M138 40h92v66h-92z" fill="#ffcb3d"/><path d="M184 92c-34-20-24-42-10-40 6 1 10 8 10 8s4-7 10-8c14-2 24 20-10 40z" fill="#c2331f"/>'}};
 const IDS=Object.keys(G);
@@ -121,7 +121,16 @@ const SORT=[
 const SPOT=[
 ['健康社團的貼文',[['震驚！醫生都不敢說的真相！','煽情標題：先挑起情緒，讓你來不及思考。'],['天氣變冷，很多人喜歡喝熱茶。'],['國外專家指出，','匿名專家：沒有姓名和單位，就無法查證。'],['隔夜茶喝一口等於吸十包菸。','誇張類比：沒有數據，也沒有說明怎麼換算。'],['茶葉含有咖啡因，'],['我阿姨戒茶之後，頭痛全好了！','個人經驗：一個人的例子不能證明因果。'],['為了家人，馬上轉發所有群組！','催促轉發：可靠的消息不需要逼你傳。']]],
 ['手機簡訊',[['您好，這裡是物流中心。','身分模糊：沒說是哪一家公司，也沒有單號。'],['您的包裹因地址不完整，無法投遞。'],['請於 2 小時內處理，逾期銷毀。','製造急迫感：讓你沒時間求證。'],['請點 parcel-check.example 更新資料，','陌生網址：應該自己打開官方網站或 App 查詢。'],['並輸入信用卡號與簡訊驗證碼。','索取機密：驗證碼一交出去，卡片就可能被盜刷。'],['感謝您的配合。']]],
-['地方新聞網的報導',[['九成市民支持全市禁騎單車！','標題誇大：把少數填答者說成「市民」。'],['記者昨日於市中心採訪。'],['根據一項自由參加的網路投票，','樣本偏差：只有有興趣的人會來投，不能代表全體。'],['共有 30 人填答，','樣本太少：30 人撐不起「九成市民」的說法。'],['其中 27 人表示贊成。'],['投票由停車場業者協會舉辦。','利害關係：主辦者可能從結果得到好處。'],['專家一致認為勢在必行。','空泛權威：哪些專家？真的「一致」嗎？'],['市府表示目前沒有相關計畫。']]]];
+['地方新聞網的報導',[['九成市民支持全市禁騎單車！','標題誇大：把少數填答者說成「市民」。'],['記者昨日於市中心採訪。'],['根據一項自由參加的網路投票，','樣本偏差：只有有興趣的人會來投，不能代表全體。'],['共有 30 人填答，','樣本太少：30 人撐不起「九成市民」的說法。'],['其中 27 人表示贊成。'],['投票由停車場業者協會舉辦。','利害關係：主辦者可能從結果得到好處。'],['專家一致認為勢在必行。','空泛權威：哪些專家？真的「一致」嗎？'],['市府表示目前沒有相關計畫。']]],
+['影音平台的投資廣告',[['知名企業家親自推薦！','可能是偽造：AI 能仿造名人的臉和聲音，要到本人官方帳號確認。'],['本群組每天分享市場觀察。'],['跟著老師操作，保證每月獲利三成，','保證獲利：投資一定有風險，敢保證的多半是詐騙。'],['已有上千名學員財富自由，','無法查證的見證：學員是誰、怎麼算的，都沒有交代。'],['名額只剩最後 5 位，','製造稀缺：怕錯過，就容易忘了查證。'],['加入私人帳號就能領明牌。','轉往私下管道：離開公開平台，別人就看不到騙局。']]],
+['社群上的災情貼文',[['剛剛發生！某地大橋斷了！','地點模糊：重大災情卻說不出是哪座橋。'],['昨晚多處下大雨。'],['（附圖：橋邊路牌寫著外國文字）','圖文不符：照片可能來自別的國家或別的事件。'],['我朋友的同事親眼看到，','輾轉聽說：傳了好幾手，找不到真正的目擊者。'],['新聞都不敢報！','陰謀論語氣：把「查不到」說成「被隱瞞」。'],['大家出門注意安全。']]],
+['求職社團的徵才文',[['徵線上小幫手，可以在家工作。'],['每天 30 分鐘，日領 5,000 元，','不合理高薪：工作輕鬆又賺很多，要先懷疑。'],['工作時間可以自己安排。'],['請先繳 2,000 元保證金，','先付錢才能上班：正當雇主不會這樣要求。'],['並寄出提款卡與密碼辦理薪轉。','騙取帳戶：薪轉只需要帳號，交出卡片可能變成人頭帳戶。'],['公司名稱錄取後才告知。','隱藏身分：沒有名稱，就無法查公司登記。']]],
+['網路媒體的科學新聞',[['吃巧克力就能變聰明！','標題過度簡化：把有限的發現寫成定論。'],['研究團隊找了 40 位大學生，','樣本小又單一：不能代表所有人。'],['記錄一週的飲食與測驗成績。'],['常吃巧克力的人平均多 2 分，'],['證明巧克力能提升智力。','相關不等於因果：也可能是睡眠、家庭環境等其他原因。'],['研究經費來自巧克力公司，','利害關係：不代表一定造假，但要更仔細看研究方法。'],['論文尚未經過同儕審查。','還沒檢驗：其他學者還沒審查過，結論要先保留。']]],
+['網紅的保養品開箱',[['我平常很重視保養。'],['用了三天，皮膚年輕十歲！','誇大效果：「年輕十歲」要怎麼測量？'],['成分天然，絕對沒有副作用！','天然不等於安全：天然成分也可能引起過敏。'],['（附圖：使用前昏暗，使用後明亮）','對比照陷阱：換個燈光，看起來就像有效。'],['建議早晚各用一次。'],['輸入我的折扣碼再打八折！','利益關係：發文的人可能從你的購買中分潤。']]],
+['班級群組的停課消息',[['學校明天停課！','沒附公告：這麼重要的事，應該看得到學校的正式通知。'],['這是我表哥傳來的截圖，','截圖容易造假：要回頭找原始頁面。'],['上面沒有日期，也沒有發布單位。','缺少時間和來源：可能是舊消息，或別的學校。'],['氣象預報說明天會下雨。'],['先不要問老師，快傳給同學！','阻止查證：叫你別去問的人，往往怕你問到答案。'],['大家記得帶雨具。']]],
+['新聞短影音的說明文字',[['校長竟說：「學生不需要讀書！」','斷章取義：看完全文會發現，意思完全不同。'],['他昨天在畢業典禮致詞。'],['原句是「學生不需要只為考試讀書」，'],['影片只剪出其中幾個字。','惡意剪輯：看到驚人的發言，先找完整影片。'],['網友全都氣炸了！','以偏概全：幾則留言不等於所有網友。'],['典禮約有五百人參加。'],['本片未收錄校長的回應。','缺少當事人說法：只聽一邊，容易誤判。']]],
+['轉傳的募款訊息',[['三歲女孩急需手術費。'],['看了不捐，你還有良心嗎？','情緒勒索：用罪惡感逼你跳過查證。'],['同一張照片也出現在外國網站，','可能盜圖：用圖片反搜可以找到最早的出處。'],['醫院名稱不方便透露。','無法查證：沒有可以確認的單位。'],['每一份心意都很珍貴。'],['款項請匯入志工的個人帳戶。','個人帳戶收款：合法勸募應由團體辦理，並有許可字號可查。'],['今晚十二點截止！','製造急迫感：讓你來不及確認。']]],
+['朋友分享的心理測驗',[['測測你的前世是什麼動物！'],['只要 10 題，馬上看結果。'],['請允許讀取好友名單與私訊，','過度索取權限：做測驗不需要看你的私訊。'],['並填寫電話與身分證字號。','索取個資：這些資料可能被拿去冒用身分。'],['準確率高達 99.8%！','假精確：數字很漂亮，卻沒說怎麼算出來。'],['分享給 10 位好友才能看答案。','強迫分享：讓你幫忙把它散播出去。']]]];
 const CH=[
 {t:'廣告說：「B 牌滿意度遙遙領先！」',l:'拉動座標起點',lo:0,hi:80,st:5,v:80,f:v=>v+' 分',q:'兩個品牌實際差多少？',o:['B 牌大約是 A 牌的兩倍以上','只差 3 分','差 30 分'],a:1,w:'A 牌 82 分、B 牌 85 分。座標不從 0 開始，小差距就會被放大。長條圖尤其要注意起點。',
  d:v=>{const h=x=>(x-v)/(88-v)*160;return[['A 牌',82,'#2a5fc9',60],['B 牌',85,'#d13523',190]].map(([n,x,c,X])=>`<rect x="${X}" y="${200-h(x)}" width="80" height="${h(x)}" fill="${c}"/><text x="${X+40}" y="${192-h(x)}" text-anchor="middle">${x}</text><text x="${X+40}" y="222" text-anchor="middle">${n}</text>`).join('')+`<path d="M44 24v176h256" fill="none" stroke="currentColor" stroke-width="3"/><text x="38" y="205" text-anchor="end">${v}</text>`}},
@@ -143,9 +152,13 @@ function home(){
  $('total').textContent=`${rank(sum())}，${sum()} / 12 顆星`;
  $('tiles').innerHTML=IDS.map(k=>`<button class="tile" data-go="${k}" style="background:${G[k].c}"><svg class="pic" viewBox="0 0 260 150" aria-hidden="true"><path d="M0 0h260v150H0z" fill="#000" opacity=".16"/>${G[k].pic}</svg><div><h3>${G[k].n}</h3><p>${G[k].d}</p>${stars(best[k]||0)}</div></button>`).join('');
  const nx=IDS.find(k=>!best[k]);$('begin').textContent=sum()?(nx?'繼續玩：'+G[nx].n:'再挑戰一次'):'開始第一關';$('begin').dataset.go=nx||'sort'}
-const fresh=k=>({v:k,i:0,p:0,pick:null,hit:[],miss:0,left:60,log:[],end:0});
+const deal=()=>{let seen=[];try{seen=JSON.parse(localStorage.getItem('czbt-seen'))||[]}catch(e){}
+ const mix=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a},all=SPOT.map((_,i)=>i),un=mix(all.filter(i=>!seen.includes(i))),old=mix(all.filter(i=>seen.includes(i))),set=[...un,...old].slice(0,5);
+ seen=un.length>5?[...seen,...set]:un.length===5?[]:set.slice(un.length);
+ try{localStorage.setItem('czbt-seen',JSON.stringify(seen))}catch(e){}return set};
+const fresh=k=>({set:k==='spot'?deal():0,v:k,i:0,p:0,pick:null,hit:[],miss:0,left:60,log:[],end:0});
 function go(k){S=k==='home'?{v:k}:fresh(k);if((location.hash.slice(1)||'home')!==k)location.hash=k;draw(1)}
-const total=()=>({sort:8,spot:14,chart:4,fact:10})[S.v];
+const total=()=>S.v==='spot'?S.set.reduce((a,j)=>a+nClue(j),0):({sort:8,chart:4,fact:10})[S.v];
 const nClue=j=>SPOT[j][1].filter(x=>x[1]).length;
 const shell=(n,m,t,body)=>`<div class="top"><button data-go="home">回報攤</button><b>${S.v==='fact'?`剩 <span id="clock">${S.left}</span> 秒`:`第 ${n+1} / ${m} 題`}</b></div><div class="awning"></div><div class="stage"><div class="bar"><i style="width:${n/m*100}%"></i></div><div class="guide"><svg aria-hidden="true"><use href="#bird"/></svg><h2 tabindex="-1">${t}</h2></div>${body}</div>`;
 const next=l=>`<button class="go" data-next>${l?'看結果':'下一題'}</button>`;
@@ -156,8 +169,8 @@ function draw(focus){
  if(focus){scrollTo(0,0);play.querySelector('h2').focus({preventScroll:true})}}
 function dSort(){const[f,t,a,w]=SORT[S.i],d=S.pick!==null;
  play.innerHTML=shell(S.i,8,'收到這則訊息，你會怎麼做？',`<div class="msg"><small>${f}</small><p>${t}</p></div>`+(d?`<div class="fb ${S.pick===a?'':'x'}" role="status"><h3>${S.pick===a?'判斷正確':'再想一下'}：${a?'這則來源清楚':'這則要先查證'}</h3><p>${w}</p></div>${next(S.i===7)}`:`<div class="acts"><button data-a="0">先別轉，查一下</button><button data-a="1">來源清楚，可以相信</button></div>`))}
-function dSpot(){const[f,s]=SPOT[S.i],n=nClue(S.i),all=S.hit.length===n,d=all||S.pick==='show',l=S.last;
- play.innerHTML=shell(S.i,3,`點出 ${n} 個疑點，已找到 ${S.hit.length} 個`,`<p><b>${f}</b></p><div class="post">${s.map(([t,c],i)=>{const m=S.hit.includes(i)||d&&c;return`<button data-s="${i}" class="${m?'hit':S.log.includes(i)?'miss':''}" ${d||m||S.log.includes(i)?'disabled':''}>${t}</button>`}).join('')}</div>`+(d?`<div class="fb" role="status"><h3>${all?'全部找到了':'這些是疑點'}</h3>${s.filter(x=>x[1]).map(x=>`<p>${x[1]}</p>`).join('')}</div>${next(S.i===2)}`:(l!=null?`<div class="fb ${s[l][1]?'':'x'}" role="status"><p>${s[l][1]||'這句本身沒有明顯問題。誤導訊息常把正常的句子混在裡面。'}</p></div>`:'')+`<div class="acts"><button data-show style="flex:none">看答案</button></div>`))}
+function dSpot(){const j=S.set[S.i],[f,s]=SPOT[j],n=nClue(j),all=S.hit.length===n,d=all||S.pick==='show',l=S.last;
+ play.innerHTML=shell(S.i,5,`點出 ${n} 個疑點，已找到 ${S.hit.length} 個`,`<p><b>${f}</b></p><div class="post">${s.map(([t,c],i)=>{const m=S.hit.includes(i)||d&&c;return`<button data-s="${i}" class="${m?'hit':S.log.includes(i)?'miss':''}" ${d||m||S.log.includes(i)?'disabled':''}>${t}</button>`}).join('')}</div>`+(d?`<div class="fb" role="status"><h3>${all?'全部找到了':'這些是疑點'}</h3>${s.filter(x=>x[1]).map(x=>`<p>${x[1]}</p>`).join('')}</div>${next(S.i===4)}`:(l!=null?`<div class="fb ${s[l][1]?'':'x'}" role="status"><p>${s[l][1]||'這句本身沒有明顯問題。誤導訊息常把正常的句子混在裡面。'}</p></div>`:'')+`<div class="acts"><button data-show style="flex:none">看答案</button></div>`))}
 function dChart(){const c=CH[S.i],d=S.pick!==null;S.val??=c.v;
  play.innerHTML=shell(S.i,4,c.t,`<div class="lab"><div><div class="chart"><svg id="cv" viewBox="0 0 320 236" role="img" aria-label="${c.t}的圖表"></svg></div><label for="rng">${c.l}：<span id="rv"></span></label><input type="range" id="rng" min="${c.lo}" max="${c.hi}" step="${c.st}" value="${S.val}"></div><div><h3>${c.q}</h3><div class="acts col">${c.o.map((o,i)=>`<button data-a="${i}" ${d?'disabled':''} class="${d?i===c.a?'right':i===S.pick?'wrong':'':''}">${o}</button>`).join('')}</div>${d?`<div class="fb ${S.pick===c.a?'':'x'}" role="status"><h3>${S.pick===c.a?'沒被騙到':'差一點就上當了'}</h3><p>${c.w}</p></div>${next(S.i===3)}`:'<p style="margin-top:14px">先拉動圖表下方的滑桿，再作答。</p>'}</div></div>`);
  const up=()=>{$('cv').innerHTML=c.d(S.val);$('rv').textContent=c.f(S.val);$('rng').setAttribute('aria-valuetext',c.f(S.val))};up();$('rng').oninput=e=>{S.val=+e.target.value;up()}}
@@ -168,14 +181,14 @@ function dFact(){
  tick=setInterval(()=>{S.left--;$('clock').textContent=Math.max(0,S.left);if(S.left<=0){S.time=1;finish()}},1000)}
 function finish(){const r=Math.max(0,S.v==='spot'?S.p-S.miss*.5:S.p)/total();S.s=r>=.9?3:r>=.6?2:r>0?1:0;S.end=1;if(S.s>(best[S.v]||0)){best[S.v]=S.s;save()}home();draw(1)}
 function end(){const k=S.v,nx=IDS.find(x=>x!==k&&!best[x]),m=k==='fact'?FACT.filter((x,i)=>S.log[i]===0):[],
- a=sum();play.innerHTML=`<div class="awning"></div><div class="stage end"><svg aria-hidden="true"><use href="#bird"/></svg><h2 tabindex="-1">${S.time?'時間到！':''}${['再試一次吧','有起步了','眼力不錯','完美查證'][S.s]}</h2>${stars(S.s)}<p>${k==='spot'?`找到 ${S.p} / 14 個疑點，點錯 ${S.miss} 次`:`答對 ${S.p} / ${total()} 題`}。目前稱號：<b>${rank(a)}</b></p><p style="margin-top:10px">${G[k].tip}</p>${m.length?`<ul>${m.map(x=>`<li><b>${x[0]}</b>${x[2]}</li>`).join('')}</ul>`:''}<div class="acts"><button class="go" data-go="${nx||'home'}">${nx?'下一關：'+G[nx].n:'回報攤'}</button><button data-go="${k}">再玩一次</button></div></div>`}
+ a=sum();play.innerHTML=`<div class="awning"></div><div class="stage end"><svg aria-hidden="true"><use href="#bird"/></svg><h2 tabindex="-1">${S.time?'時間到！':''}${['再試一次吧','有起步了','眼力不錯','完美查證'][S.s]}</h2>${stars(S.s)}<p>${k==='spot'?`找到 ${S.p} / ${total()} 個疑點，點錯 ${S.miss} 次`:`答對 ${S.p} / ${total()} 題`}。目前稱號：<b>${rank(a)}</b></p><p style="margin-top:10px">${G[k].tip}</p>${m.length?`<ul>${m.map(x=>`<li><b>${x[0]}</b>${x[2]}</li>`).join('')}</ul>`:''}<div class="acts"><button class="go" data-go="${nx||'home'}">${nx?'下一關：'+G[nx].n:'回報攤'}</button><button data-go="${k}">再玩一次</button></div></div>`}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.go)return go(d.go);
  if(b.id==='reset'){best={};save();return go('home')}
  if('on'in d){S.on=1;return draw(1)}
  if('show'in d){S.pick='show';draw()}
- else if(d.s){const i=+d.s;S.last=i;if(SPOT[S.i][1][i][1]){S.hit.push(i);S.p++}else{S.miss++;S.log.push(i)}draw()}
- else if('next'in d){if(S.i+1>=({sort:8,spot:3,chart:4})[S.v])return finish();S.i++;S.pick=null;S.hit=[];S.log=[];S.last=null;S.val=null;return draw(1)}
+ else if(d.s){const i=+d.s;S.last=i;if(SPOT[S.set[S.i]][1][i][1]){S.hit.push(i);S.p++}else{S.miss++;S.log.push(i)}draw()}
+ else if('next'in d){if(S.i+1>=({sort:8,spot:5,chart:4})[S.v])return finish();S.i++;S.pick=null;S.hit=[];S.log=[];S.last=null;S.val=null;return draw(1)}
  else if(d.a){const a=+d.a;
   if(S.v==='fact'){const ok=+(a===FACT[S.i][1]);S.p+=ok;S.log.push(ok);if(S.i===9)return finish();S.i++;draw();play.querySelector('h2').focus({preventScroll:true});return}
   S.pick=a;if(a===(S.v==='sort'?SORT[S.i][2]:CH[S.i].a))S.p++;draw()}
@@ -183,7 +196,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  const n=play.querySelector('[data-next]');if(n){n.focus({preventScroll:true});n.scrollIntoView({block:'nearest'})}});
 const route=()=>{const k=location.hash.slice(1);return G[k]?k:'home'};
 addEventListener('hashchange',()=>{if(route()!==S.v)go(route())});
-const start=d=>{if(d?.S?.v)S=d.S;else{const k=route();S=k==='home'?{v:k}:fresh(k)}home();draw()};
+const start=d=>{if(d?.S?.v&&(d.S.v!=='spot'||d.S.set))S=d.S;else{const k=route();S=k==='home'?{v:k}:fresh(k)}home();draw()};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({S}));
 hot?.ready?hot.ready(start):start(hot?.data??{});
 }
