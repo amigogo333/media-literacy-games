@@ -150,7 +150,7 @@ let pts={};try{pts=JSON.parse(localStorage.getItem('czbt-pts'))||{}}catch(e){}
 const save=()=>{try{localStorage.setItem('czbt-best',JSON.stringify(best));localStorage.setItem('czbt-pts',JSON.stringify(pts))}catch(e){}};
 // 排行榜每關 250 分，取最佳答對率；舊紀錄只有星星時，用該星等的最低分
 const cleared=()=>IDS.every(k=>best[k]),points=()=>IDS.reduce((a,k)=>a+Math.max(pts[k]||0,[0,25,150,225][best[k]||0]),0);
-const arcade=el=>el&&window.Arcade?.mount(el,{game:'media',title:'查證報攤 前十名',score:cleared()?points():undefined,hint:'四關都拿到星星，就能在這裡留名。'});
+const arcade=el=>el&&window.Arcade?.mount(el,{game:'media',title:'查證報攤 前五名',score:cleared()?points():undefined,hint:'四關都拿到星星，就能在這裡留名。'});
 const stars=n=>`<span class="stars" role="img" aria-label="${n} 顆星，滿分 3 顆">${[1,2,3].map(i=>`<svg class="${i<=n?'on':''}"><use href="#star"/></svg>`).join('')}</span>`;
 const sum=()=>IDS.reduce((a,k)=>a+(best[k]||0),0);
 const rank=n=>n>=11?'總編輯':n>=8?'資深查證員':n>=4?'查證員':n?'見習生':'新人';
